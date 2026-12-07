@@ -1,0 +1,29 @@
+{
+  "name": "threadline-relate",
+  "version": "1.0.0",
+  "description": "Local Markdown knowledge graphs powered by embedded Relate",
+  "main": "index.js",
+  "bin": {
+    "threadline": "cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "index": "node cli.js index",
+    "serve": "node server.js",
+    "demo:build": "node scripts/build_demo_data.js",
+    "benchmark": "node scripts/benchmark.js"
+  },
+  "keywords": [
+    "relate",
+    "neo4j",
+    "markdown",
+    "knowledge-graph",
+    "local-first"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@relate/relate": "1.3.0"
+  }
+}

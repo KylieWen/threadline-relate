@@ -1,0 +1,6 @@
+node_modules/
+.threadline/
+media/*-segments/
+media/*-segments.txt
+*.log
+.DS_Store

@@ -1,0 +1,194 @@
+{
+  "stats": {
+    "notes": 6,
+    "links": 13,
+    "tags": 11,
+    "headings": 10
+  },
+  "notes": [
+    {
+      "path": "Demo Day.md",
+      "title": "Demo Day",
+      "text": "# Demo Day\n\nDemo checklist:\n\n1. Index the sample vault.\n2. Search for `local`.\n3. Select the Relate note.\n4. Find a path from Home to Demo Day.\n5. Show that the `.rl` store persists across restarts.\n\nThe story connects [[Local First]], [[Graph Queries]], and [[Security]].\n\n#demo #checklist\n",
+      "tags": [
+        "checklist",
+        "demo"
+      ],
+      "outgoing": [
+        "Security.md",
+        "Local First.md",
+        "Graph Queries.md"
+      ],
+      "incoming": [
+        "Graph Queries.md",
+        "Home.md"
+      ]
+    },
+    {
+      "path": "Graph Queries.md",
+      "title": "Graph Queries",
+      "text": "# Graph Queries\n\nA note becomes a `Note` node. A wiki or local Markdown link becomes a `LINKS_TO` relationship. Tags and headings are separate connected nodes.\n\n## Example\n\nThe shortest path from [[Home]] to [[Demo Day]] reveals which notes connect the overview to the presentation checklist.\n\n#cypher #queries\n",
+      "tags": [
+        "cypher",
+        "queries"
+      ],
+      "outgoing": [
+        "Home.md",
+        "Demo Day.md"
+      ],
+      "incoming": [
+        "Demo Day.md",
+        "Home.md",
+        "Relate.md"
+      ]
+    },
+    {
+      "path": "Home.md",
+      "title": "Threadline Demo Vault",
+      "text": "# Threadline Demo Vault\n\nWelcome to the bundled demo vault. Every note is plain Markdown and every link is stored in a local Relate graph.\n\n## Start here\n\n- [[Relate]]\n- [[Local First]]\n- [[Graph Queries]]\n- [[Demo Day]]\n\n#threadline #demo\n",
+      "tags": [
+        "demo",
+        "threadline"
+      ],
+      "outgoing": [
+        "Relate.md",
+        "Local First.md",
+        "Graph Queries.md",
+        "Demo Day.md"
+      ],
+      "incoming": [
+        "Graph Queries.md"
+      ]
+    },
+    {
+      "path": "Local First.md",
+      "title": "Local First",
+      "text": "# Local First\n\nLocal-first software keeps the primary data on the user's machine, works offline, and treats the network as optional.\n\n## Threadline choices\n\nThe note folder remains the source of truth. The Relate store is a derived index that can be rebuilt. Search and path queries run against the embedded graph without an API key.\n\nRelated: [[Security]] and [[Relate]].\n\n#privacy #offline\n",
+      "tags": [
+        "offline",
+        "privacy"
+      ],
+      "outgoing": [
+        "Security.md",
+        "Relate.md"
+      ],
+      "incoming": [
+        "Demo Day.md",
+        "Home.md",
+        "Relate.md"
+      ]
+    },
+    {
+      "path": "Relate.md",
+      "title": "Relate",
+      "text": "# Relate\n\nRelate is an embedded property-graph engine. Threadline opens a single `.rl` store, writes nodes and relationships in a transaction, and checkpoints it after indexing.\n\n## Why it fits\n\n- no database server\n- Cypher queries with parameters\n- durable local store\n- Apache-2.0 license\n\nSee [[Graph Queries]] and [[Local First]].\n\n#relate #database\n",
+      "tags": [
+        "database",
+        "relate"
+      ],
+      "outgoing": [
+        "Local First.md",
+        "Graph Queries.md"
+      ],
+      "incoming": [
+        "Home.md",
+        "Local First.md"
+      ]
+    },
+    {
+      "path": "Security.md",
+      "title": "Security",
+      "text": "# Security\n\nThreadline treats Markdown as data, never code. The browser renders note text with `textContent` and a restrictive CSP. The local server validates Host and port, accepts GET-only API queries, and binds to loopback.\n\nCypher values are passed as parameters rather than interpolated into query text.\n\n#security #local-first\n",
+      "tags": [
+        "local-first",
+        "security"
+      ],
+      "outgoing": [],
+      "incoming": [
+        "Demo Day.md",
+        "Local First.md"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "Demo Day.md",
+      "fromTitle": "Demo Day",
+      "to": "Graph Queries.md",
+      "toTitle": "Graph Queries"
+    },
+    {
+      "from": "Demo Day.md",
+      "fromTitle": "Demo Day",
+      "to": "Local First.md",
+      "toTitle": "Local First"
+    },
+    {
+      "from": "Demo Day.md",
+      "fromTitle": "Demo Day",
+      "to": "Security.md",
+      "toTitle": "Security"
+    },
+    {
+      "from": "Graph Queries.md",
+      "fromTitle": "Graph Queries",
+      "to": "Demo Day.md",
+      "toTitle": "Demo Day"
+    },
+    {
+      "from": "Graph Queries.md",
+      "fromTitle": "Graph Queries",
+      "to": "Home.md",
+      "toTitle": "Threadline Demo Vault"
+    },
+    {
+      "from": "Home.md",
+      "fromTitle": "Threadline Demo Vault",
+      "to": "Demo Day.md",
+      "toTitle": "Demo Day"
+    },
+    {
+      "from": "Home.md",
+      "fromTitle": "Threadline Demo Vault",
+      "to": "Graph Queries.md",
+      "toTitle": "Graph Queries"
+    },
+    {
+      "from": "Home.md",
+      "fromTitle": "Threadline Demo Vault",
+      "to": "Local First.md",
+      "toTitle": "Local First"
+    },
+    {
+      "from": "Home.md",
+      "fromTitle": "Threadline Demo Vault",
+      "to": "Relate.md",
+      "toTitle": "Relate"
+    },
+    {
+      "from": "Local First.md",
+      "fromTitle": "Local First",
+      "to": "Relate.md",
+      "toTitle": "Relate"
+    },
+    {
+      "from": "Local First.md",
+      "fromTitle": "Local First",
+      "to": "Security.md",
+      "toTitle": "Security"
+    },
+    {
+      "from": "Relate.md",
+      "fromTitle": "Relate",
+      "to": "Graph Queries.md",
+      "toTitle": "Graph Queries"
+    },
+    {
+      "from": "Relate.md",
+      "fromTitle": "Relate",
+      "to": "Local First.md",
+      "toTitle": "Local First"
+    }
+  ],
+  "notice": "Static demo uses the bundled sample vault. Run the local app for your own notes."
+}

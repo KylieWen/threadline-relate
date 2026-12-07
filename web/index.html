@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1014">
+  <title>Threadline — Local knowledge graph</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">⌁</span><span>Threadline</span></a>
+    <div class="local-pill"><i></i> Local · embedded Relate</div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">MARKDOWN → KNOWLEDGE GRAPH</p><h1>Find the thread<br><span>between your notes.</span></h1></div>
+      <p>Index a folder of Markdown files into a persistent, inspectable Relate graph. Search, follow backlinks, and ask for the shortest path between two ideas. No cloud, account, or LLM.</p>
+    </section>
+    <section class="stats" id="stats" aria-label="Graph statistics"></section>
+    <section class="workspace">
+      <aside class="panel search-panel">
+        <div class="panel-title"><p class="eyebrow">01 / SEARCH</p><h2>Notes</h2></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Search notes" placeholder="Search titles and text" maxlength="200" autocomplete="off"></label>
+        <div id="search-results" class="results" aria-live="polite"><p class="empty">Type to search your indexed notes.</p></div>
+      </aside>
+      <section class="panel graph-panel">
+        <div class="panel-title"><div><p class="eyebrow">02 / EXPLORE</p><h2>Link graph</h2></div><span id="graph-count" class="badge">0 links</span></div>
+        <svg id="graph" viewBox="0 0 800 620" role="img" aria-label="Markdown note link graph"></svg>
+        <p class="graph-hint">Select a note to inspect it. Drag-free, deterministic layout.</p>
+      </section>
+      <aside class="panel detail-panel">
+        <div class="panel-title"><p class="eyebrow">03 / TRACE</p><h2>Note detail</h2></div>
+        <div id="note-detail" class="note-detail"><p class="empty">Select a note from the graph or search results.</p></div>
+        <form id="path-form" class="path-form">
+          <label>From<select id="path-from" required></select></label>
+          <label>To<select id="path-to" required></select></label>
+          <button type="submit">Find shortest path</button>
+        </form>
+        <div id="path-result" class="path-result" aria-live="polite"></div>
+      </aside>
+    </section>
+  </main>
+  <footer>Threadline · Relate hackathon project · MIT · deterministic and local-first</footer>
+</body>
+</html>
