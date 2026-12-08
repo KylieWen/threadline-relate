@@ -140,8 +140,15 @@
       const radius = 70 + Math.sqrt(index + 1) * 29;
       positions.set(note.path, { x: centerX + Math.cos(angle) * radius * 1.55, y: centerY + Math.sin(angle) * radius });
     });
-    const highlighted = new Set(state.path || []);
-    for (const link of state.links) {
+    const path = state.path || [];
+    const highlighted = new Set(path);
+    const key = (from, to) => JSON.stringify([from, to]);
+    const pathEdges = new Set(path.slice(1).map((to, index) => key(path[index], to)));
+    const isPathEdge = (link) => pathEdges.has(key(link.from, link.to));
+    // Paint chosen edges last so a reverse link cannot cover the highlight.
+    const orderedLinks = state.links.filter((link) => !isPathEdge(link))
+      .concat(state.links.filter(isPathEdge));
+    for (const link of orderedLinks) {
       const from = positions.get(link.from);
       const to = positions.get(link.to);
       if (!from || !to) continue;
@@ -150,7 +157,7 @@
       line.setAttribute("y1", from.y);
       line.setAttribute("x2", to.x);
       line.setAttribute("y2", to.y);
-      if (highlighted.has(link.from) && highlighted.has(link.to)) line.style.stroke = "#b7f34a";
+      if (isPathEdge(link)) line.style.stroke = "#b7f34a";
       svg.append(line);
     }
     for (const note of notes) {
